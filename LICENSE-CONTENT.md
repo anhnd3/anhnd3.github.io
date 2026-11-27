@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Aiden (Nguyễn Duy Anh)
 
-The written content of this site (text, figures and images in `site/`, excluding
+The written content of this site (text, figures and images published on this site, excluding
 third-party material credited to its source) is licensed under the
 **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 

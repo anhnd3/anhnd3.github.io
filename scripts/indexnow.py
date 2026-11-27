@@ -3,7 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import json, urllib.request
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+SITE = Path(__file__).resolve().parents[1]
 ROOT = "https://anhnd3.github.io/"
 keys = [p for p in SITE.glob("*.txt") if len(p.stem) == 32 and p.stem == p.read_text(encoding="utf-8").strip()]
 assert len(keys) == 1, "Expected exactly one IndexNow key file"

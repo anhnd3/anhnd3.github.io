@@ -3,7 +3,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import json, re
 
-SITE = Path(__file__).resolve().parents[1] / "site"
+SITE = Path(__file__).resolve().parents[1]
 ROOT = "https://anhnd3.github.io/"
 
 html = (SITE / "index.html").read_text(encoding="utf-8")

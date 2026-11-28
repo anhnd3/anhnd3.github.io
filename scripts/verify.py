@@ -9,6 +9,7 @@ ROOT = "https://anhnd3.github.io/"
 html = (SITE / "index.html").read_text(encoding="utf-8")
 assert f'<link href="{ROOT}" rel="canonical"/>' in html, "Root canonical missing"
 assert "index,follow" in html, "Root page must be indexable"
+assert "Head of Consumer" not in html, "Use Senior Manager as current role"
 assert "research-portfolio/about" not in html, "Stale About URL left in root page"
 graph = json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html).group(1))["@graph"]
 person = next(n for n in graph if n["@type"] == "Person")

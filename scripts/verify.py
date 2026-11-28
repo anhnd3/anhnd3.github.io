@@ -13,6 +13,7 @@ assert "research-portfolio/about" not in html, "Stale About URL left in root pag
 graph = json.loads(re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html).group(1))["@graph"]
 person = next(n for n in graph if n["@type"] == "Person")
 assert person["@id"] == ROOT + "#person" and person["url"] == ROOT, "Person identity not at root"
+assert '"@type":"Event"' not in html, "Past talks must not be Event items (Google requires location for Event rich results)"
 
 robots = (SITE / "robots.txt").read_text(encoding="utf-8")
 for sm in (ROOT + "sitemap.xml", ROOT + "research-portfolio/sitemap.xml"):

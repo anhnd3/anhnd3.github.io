@@ -24,5 +24,7 @@ assert "Disallow: /\n" not in robots, "robots.txt blocks the host"
 ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 locs = [e.text for e in ET.parse(SITE / "sitemap.xml").getroot().iter(ns + "loc")]
 assert ROOT in locs, "Root URL missing from sitemap"
+assert "Recommender systems" in person["knowsAbout"]
+assert "https://anhnd3.github.io/research-portfolio/articles/cross-service-signal/" in html and "https://anhnd3.github.io/research-portfolio/articles/cross-service-signal/" in (SITE/"llms.txt").read_text(encoding="utf-8")
 assert (SITE / "googlef3637ee6fdc70f85.html").is_file(), "GSC verification file missing"
 print(f"Root site verified: {len(locs)} sitemap URL(s)")

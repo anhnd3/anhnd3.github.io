@@ -121,6 +121,8 @@ person=next(n for n in about_graph if n.get("@type")=="Person")
 assert person["@id"]==PERSON and person["url"]==BASE and "https://www.linkedin.com/in/anhnd8/" in person["sameAs"], "Root Person identity missing"
 assert '"@type":"Event"' not in about_text, "Past talks must not be Event items (Google requires location for Event rich results)"
 assert "Head of Consumer" not in about_text, "Use Senior Manager as current role"
+assert "Recommender systems" in person["knowsAbout"], "Person knowsAbout must include Recommender systems"
+assert SIGNAL in about_text and SIGNAL in (SITE/"llms.txt").read_text(encoding="utf-8"), "Root page and llms.txt must list the Cross-Service Signal article"
 assert "research-portfolio" not in about_text, "Root page must not link to the retired /research-portfolio/ path"
 assert (SITE/"robots.txt").is_file() and f"Sitemap: {BASE}sitemap.xml" in (SITE/"robots.txt").read_text(encoding="utf-8"), "robots.txt must list the root sitemap"
 assert (SITE/"googlef3637ee6fdc70f85.html").is_file(), "GSC verification file missing"

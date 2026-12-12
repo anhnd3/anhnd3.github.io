@@ -1,6 +1,7 @@
-# Host-wide crawler policy for anhnd3.github.io (covers every project site on this host).
+# Host-wide crawler policy for anhnd3.github.io (covers every path on this host).
 User-agent: *
 Allow: /
 
 Sitemap: https://anhnd3.github.io/sitemap.xml
+# Legacy project-site sitemap: lists the old /research-portfolio/ URLs, which now redirect here.
 Sitemap: https://anhnd3.github.io/research-portfolio/sitemap.xml
